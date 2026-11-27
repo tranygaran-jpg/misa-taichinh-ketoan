@@ -1,10 +1,9 @@
-# MISA Solution Hub — prototype V1
-Nguyên mẫu học thuật Canvas V2, không phải trang chính thức của MISA.
+# MISA Solution Hub — Prototype V2
+Trang độc lập index.html, customer.html, sales.html. Giữ nguyên dashboard nghiên cứu ở root. Cloudflare Pages output solution-hub, framework None, root mặc định, no build. Các đường dẫn hash V1 được chuyển sang trang tương ứng.
 
-## Chạy
-Mở index.html bằng máy chủ tĩnh (ví dụ Python http.server). Ba khu vực #home, #customer, #sales. Không cần build. Cloudflare Pages: kết nối repo, production branch main, framework None, build command trống, output directory solution-hub (giữ root repository). Có thể triển khai một project Pages riêng để không thay dashboard cũ.
-
-## Dữ liệu và bảo mật
-Hồ sơ DEMO được dựng từ các nhóm tổng hợp của cohorts.json, không lưu mã KH gốc, tên DN, nhân viên hay giao dịch cá nhân. 1.480 hồ sơ, 937 có A, 430 chỉ A. Lịch sử mua không phải quyền sử dụng hiện hành. Các báo giá dùng giá nghiên cứu, không phải giá niêm yết hiện tại. API hub_quote dùng publishable key (nếu khả dụng), fallback tính cục bộ. Bản V1 lưu yêu cầu, phản hồi, bài đăng trong localStorage cùng trình duyệt; chưa cấp tài khoản Supabase Auth, chưa đồng bộ đa thiết bị hoặc kết nối CRM thật. Không nhập dữ liệu cá nhân thật. Tích hợp MISA, Zalo OA và webinar chỉ mô phỏng. Không có AI sinh tạo.
-## Kiểm thử giá
-Supabase đã đối chiếu 14 trường hợp; frontend áp dụng cùng quy tắc. A 4.550.000, B 1.050.000 + phí 1.000.000, C 2.400.000, D 1.045.000, E 590.000 + phí 1.000.000; ưu đãi 5%/8% chỉ B,C,D mua mới có thu phí riêng.
+- Tư vấn theo quy tắc giải thích được; nhận diện nhu cầu qua từ khóa, chọn tổ hợp và ngân sách, không suy diễn nhu cầu chỉ từ lịch sử mua. Hàm giá giữ nguyên 14 kiểm thử Bảng 3.6–3.7.
+- Hồ sơ từ cơ cấu tổng hợp CRM, mã demo giả lập. 4 tình huống liên thông dựa trên hướng dẫn MISA; không gọi API nghiệp vụ thực.
+- Hộp thư có 3 tình huống mẫu, trạng thái, phản hồi, lịch sử và báo giá. Cộng đồng có chủ đề và nội dung mẫu. Không nhập dữ liệu thật. Website có thông tin prototype trong modal footer.
+- Supabase bảng hub_demo_items RLS theo user_id. Đăng nhập/tạo tài khoản demo bằng email và mật khẩu; nếu bật xác nhận email cần cấu hình Site URL/redirect URLs trong Auth. Hai giao diện là vai trò minh họa trong cùng không gian tài khoản. Yêu cầu, phản hồi và bài đăng mới tự gửi lên cloud nếu đã đăng nhập. Dùng Đồng bộ để tải từ thiết bị khác; nút tải lên chủ động đẩy dữ liệu cục bộ (ghi đè theo ID). Chưa có phân quyền sale thật; không đưa dữ liệu CRM gốc vào.
+- AI sinh tạo: tùy chọn Pages Function /api/solution-advisor. Mặc định tắt. Trong Cloudflare Pages project, Settings > Bindings thêm Workers AI tên AI, đặt AI_ENABLED=true chỉ sau khi xác nhận hạn mức/chi phí. Function yêu cầu Supabase access token hợp lệ, giới hạn nội dung và tokens, không gửi danh tính/hồ sơ CRM. Giữ Workers Free để tránh vượt hạn mức miễn phí; không bật paid ngoài ý muốn. Rule-based advisor hoạt động ngay cả khi AI chưa bật. Không tự đặt giá bằng LLM.
+- Lưu ý: Cloudflare Functions nằm ở root/functions theo cơ chế Pages; nếu project dùng root khác, cần cấu hình tương ứng.
