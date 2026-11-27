@@ -17,3 +17,6 @@ Dashboard giữ 937/430/54,11%/1,75 và baseline doanh số. Chọn biểu đồ
 Giữ hàm calc và hub_quote: A 4.550.000; B 1.050.000 + phí 1.000.000; C 2.400.000; D 1.045.000; E 590.000 + phí 1.000.000. Chỉ B/C/D mua mới có thu phí riêng được giảm 5% (1 SP) hoặc 8% (>=2 SP). Không giảm A/E/phí khởi tạo; không tính lại sản phẩm đã xác nhận quyền sử dụng. 14 ca kiểm thử.
 ## Lưu trữ
 Cùng origin: localStorage giữa ba trang, Supabase hub_demo_items theo tài khoản đã đăng nhập (RLS). Chức năng tải dữ liệu cloud thủ công; không phải phân quyền MISA thật. Không nhập thông tin thật. Tính năng AI và đồng bộ đa thiết bị cần kiểm thử đầu cuối trên Cloudflare.
+
+### Tình huống dữ liệu tương tác
+Cho phép thay đổi giá trị hóa đơn, trạng thái xác thực ký, kỳ khai thuế, và chênh lệch ngân hàng. Hiển thị nguồn/tiếp nhận theo từng bước và không xác nhận ký/đối chiếu khi chưa đủ điều kiện. Dữ liệu nghiệp vụ độc lập với báo giá.
